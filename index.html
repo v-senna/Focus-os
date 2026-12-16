@@ -312,7 +312,6 @@ function boot(){S=load();if(!S){$("ob").classList.add("on");return}
  // Migração compatível: compromissos fixos antigos passam a ser rotinas recorrentes.
  if(!Array.isArray(S.routines)){S.routines=(S.fixed||[]).map(function(f,i){return{id:"legacy-"+i,t:f.t,a:f.a,b:f.b,category:/trabalh/i.test(f.t)?"work":"personal",days:f.days||[1,2,3,4,5],startDate:null,endDate:null}})}
  S.routines=S.routines||[];
- if(!S.routines.length&&Array.isArray(S.fixed)&&S.fixed.length){S.routines=S.fixed.map(function(f,i){return{id:"legacy-"+i,t:f.t,a:f.a,b:f.b,category:/trabalh/i.test(f.t)?"work":"personal",days:f.days||[1,2,3,4,5],startDate:null,endDate:null}})}
  $("ob").classList.remove("on");go(location.hash.slice(1)||"hoje")}
 setInterval(function(){var t=iso(new Date());if(t!==TD){TD=t}if(S&&cur!=="foco"&&cur!=="plan"&&cur!=="encerrar"&&cur!=="north"&&cur!=="perfil")R()},60000);
 function net(){$("off").style.display=navigator.onLine?"none":"block"}
