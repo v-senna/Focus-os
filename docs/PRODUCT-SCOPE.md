@@ -22,7 +22,17 @@ Transformar ideias e objetivos em uma rotina organizada, com apoio de planejamen
 | Foco | Cronômetro Pomodoro e tarefa atual |
 | North Star | Acompanhamento de objetivo financeiro |
 | Encerrar | Revisão e pendências do dia |
-| Perfil | Preferências, horários e dados locais |
+| Perfil | Preferências, horários, rotinas recorrentes e dados locais |
+
+## Agenda e rotinas recorrentes
+
+- Horários são armazenados como texto `HH:mm` e convertidos para minutos sem aplicar deslocamentos de fuso ao relógio.
+- O perfil permite criar, editar e remover rotinas recorrentes.
+- Recorrência disponível: todos os dias, dias úteis, fins de semana ou dias personalizados.
+- Cada rotina pode ter data inicial e data final opcional.
+- As ocorrências são projetadas na agenda conforme o dia da semana e o intervalo de datas; não são criadas cópias duplicadas no armazenamento.
+- A agenda amplia sua escala visual para mostrar rotinas antes do horário habitual de acordar ou depois do horário habitual de dormir.
+- Tarefas pontuais cadastradas em Planejar continuam associadas a uma data específica; a recorrência aplica-se às rotinas cadastradas no Perfil.
 
 ## Limitações atuais
 
