@@ -145,7 +145,7 @@ function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return n
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var TD=iso(new Date());sel=TD;
-function tm(s){var m=/^(?:([01]\\d|2[0-3])):([0-5]\\d)$/.exec(String(s||""));return m?(+m[1]*60+ +m[2]):null}
+function tm(s){var m=/^(?:([01]\d|2[0-3])):([0-5]\d)$/.exec(String(s||""));return m?(+m[1]*60+ +m[2]):null}
 function fm(m){m=Math.round(m);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
 function du(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?h+"h"+(r?String(r).padStart(2,"0"):""):r+"min"}
 function ad(ds,n){var d=new Date(ds+"T12:00");d.setDate(d.getDate()+n);return iso(d)}
