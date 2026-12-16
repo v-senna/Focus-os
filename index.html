@@ -220,12 +220,15 @@ $("add").onclick=function(){var v=$("inb").value.trim();if(!v)return;
 
 function rAgenda(){
  $("ad").value=sel;var p=plan(sel),wk=tm(S.wake),sl=tm(S.sleep),H=44,h="",c=$("cal");
+ // A escala visual inclui rotinas antes do horário habitual de acordar ou depois do horário de dormir.
+ var viewStart=p.blocks.length?Math.min(wk,Math.min.apply(null,p.blocks.map(function(b){return b.a}))):wk;
+ var viewEnd=p.blocks.length?Math.max(sl,Math.max.apply(null,p.blocks.map(function(b){return b.b}))):sl;
  $("asum").textContent=fd(sel)+" · livre: "+du(p.free)+(p.un.length?" · "+p.un.length+" tarefa(s) não cabem":"");
- c.style.height=((sl-wk)/60*H)+"px";
- for(var i=Math.ceil(wk/60);i<=Math.floor(sl/60);i++)h+='<div class="hr" style="top:'+(i*60-wk)/60*H+'px">'+fm(i*60)+'</div>';
- p.blocks.forEach(function(b){var a=Math.max(b.a,wk),e=Math.min(b.b,sl);if(e<=a)return;var st="top:"+(a-wk)/60*H+"px;height:"+(e-a)/60*H+"px;";
+ c.style.height=((viewEnd-viewStart)/60*H)+"px";
+ for(var i=Math.ceil(viewStart/60);i<=Math.floor(viewEnd/60);i++)h+='<div class="hr" style="top:'+(i*60-viewStart)/60*H+'px">'+fm(i*60)+'</div>';
+ p.blocks.forEach(function(b){var a=Math.max(b.a,viewStart),e=Math.min(b.b,viewEnd);if(e<=a)return;var st="top:"+(a-viewStart)/60*H+"px;height:"+(e-a)/60*H+"px;";
   h+=b.fixed?'<div class="ev fix" style="'+st+'background:'+b.c+'">'+esc(b.t)+'<small>'+fm(b.a)+'–'+fm(b.b)+'</small></div>':'<div class="ev flx" style="'+st+'border-color:'+b.c+'">'+esc(b.t)+'<small>'+fm(b.a)+'–'+fm(b.b)+'</small></div>'});
- if(sel===TD){var n=nowMin();if(n>=wk&&n<=sl)h+='<div class="now" style="top:'+(n-wk)/60*H+'px"></div>'}
+ if(sel===TD){var n=nowMin();if(n>=viewStart&&n<=viewEnd)h+='<div class="now" style="top:'+(n-viewStart)/60*H+'px"></div>'}
  c.innerHTML=h;
 }
 $("ad").onchange=function(){if($("ad").value){sel=$("ad").value;R()}};
