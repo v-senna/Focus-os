@@ -305,7 +305,7 @@ function go(v){if(cur==="foco"&&v!=="foco")stopF();cur=V.indexOf(v)<0?"hoje":v;t
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 window.addEventListener("hashchange",function(){if(S)go(location.hash.slice(1))});
 $("obf").onsubmit=function(e){e.preventDefault();
- S={name:$("n").value.trim(),wake:$("w").value,sleep:$("s").value,wind:+$("wd").value||0,pomo:25,fixed:[{t:"Trabalho",a:"08:00",b:"18:00",days:[1,2,3,4,5]}],tasks:[],props:[],entries:[],goal:{target:100000,start:TD},focus:{},reviews:{}};
+ S={name:$("n").value.trim(),wake:$("w").value,sleep:$("s").value,wind:+$("wd").value||0,pomo:25,fixed:[{t:"Trabalho",a:"08:00",b:"18:00",days:[1,2,3,4,5]}],routines:[{id:"default-work",t:"Trabalho",a:"08:00",b:"18:00",category:"work",days:[1,2,3,4,5],startDate:null,endDate:null}],tasks:[],props:[],entries:[],goal:{target:100000,start:TD},focus:{},reviews:{}};
  save();$("ob").classList.remove("on");go(location.hash.slice(1)||"hoje")};
 function boot(){S=load();if(!S){$("ob").classList.add("on");return}
  S.props=S.props||[];S.entries=S.entries||[];S.focus=S.focus||{};S.reviews=S.reviews||{};S.pomo=S.pomo||25;S.goal=S.goal||{target:100000,start:TD};
