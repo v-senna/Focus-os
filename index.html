@@ -109,7 +109,30 @@ main{padding:22px 14px 96px}.g{grid-template-columns:1fr}.big{font-size:30px}}
 <section id="perfil">
  <h1>Perfil</h1><p class="sub">Estes dados definem quanto tempo você tem em cada dia.</p>
  <div class="card"><div class="row"><label class="mut">Acordar <input type="time" id="pw"></label><label class="mut">Dormir <input type="time" id="ps"></label><label class="mut">Descanso antes de dormir (min) <input type="number" id="pwd" min="0" max="240" step="15" style="width:90px"></label><label class="mut">Pomodoro (min) <input type="number" id="ppm" min="5" max="90" style="width:80px"></label></div></div>
- <div class="card"><h2>Compromisso fixo (seg–sex)</h2><div class="row"><label class="mut">Nome <input id="fn"></label><label class="mut">Das <input type="time" id="fa"></label><label class="mut">Até <input type="time" id="fb"></label></div></div>
+ <div class="card">
+ <h2>Rotinas recorrentes</h2>
+ <p class="demo">Cadastre uma vez e a atividade aparecerá automaticamente nos dias selecionados. Os horários são armazenados e exibidos em formato de 24 horas (HH:mm).</p>
+ <div class="row">
+  <label class="mut">Atividade <input id="rt" placeholder="Ex.: Academia"></label>
+  <label class="mut">Categoria <select id="rcat"><option value="work">Trabalho</option><option value="study">Estudos</option><option value="project">Projetos</option><option value="health">Saúde</option><option value="personal">Pessoal</option><option value="rest">Descanso</option></select></label>
+  <label class="mut">Início (24h) <input type="time" id="ra" value="06:10" lang="pt-BR"></label>
+  <label class="mut">Término (24h) <input type="time" id="rb" value="07:10" lang="pt-BR"></label>
+  <label class="mut">Repetir <select id="rrep"><option value="daily">Todos os dias</option><option value="weekdays" selected>Dias úteis (seg–sex)</option><option value="weekends">Fins de semana</option><option value="custom">Dias personalizados</option></select></label>
+  <label class="mut">Começa em <input type="date" id="rstart"></label>
+  <label class="mut">Termina em (opcional) <input type="date" id="rend"></label>
+ </div>
+ <div class="row" id="rdaybox" style="margin:12px 0">
+  <label class="mut"><input type="checkbox" name="rday" value="1" checked> Seg</label>
+  <label class="mut"><input type="checkbox" name="rday" value="2" checked> Ter</label>
+  <label class="mut"><input type="checkbox" name="rday" value="3" checked> Qua</label>
+  <label class="mut"><input type="checkbox" name="rday" value="4" checked> Qui</label>
+  <label class="mut"><input type="checkbox" name="rday" value="5" checked> Sex</label>
+  <label class="mut"><input type="checkbox" name="rday" value="6"> Sáb</label>
+  <label class="mut"><input type="checkbox" name="rday" value="0"> Dom</label>
+ </div>
+ <button class="btn" id="rtadd">Adicionar rotina</button>
+ <div id="routines" style="margin-top:12px"></div>
+</div>
  <div class="card"><h2>North Star</h2><div class="row"><label class="mut">Meta (R$) <input type="number" id="gt" min="1" step="100"></label><label class="mut">Início <input type="date" id="gs"></label></div></div>
  <div class="row"><button class="btn" id="inst" style="display:none">Instalar app</button><button class="btn gh" id="exp">Exportar dados (JSON)</button><button class="btn gh" id="rst">Apagar dados e sair</button></div>
  <p class="demo" id="rsm"></p><p class="demo">No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>
@@ -122,21 +145,23 @@ function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return n
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var TD=iso(new Date());sel=TD;
-function tm(s){var p=s.split(":");return +p[0]*60+ +p[1]}
-function fm(m){m=Math.round(m);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+function tm(s){var m=/^(?:([01]\\d|2[0-3])):([0-5]\\d)$/.exec(String(s||""));return m?(+m[1]*60+ +m[2]):null}
+function fm(m){m=Math.round(m);m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
 function du(m){m=Math.round(m);var h=Math.floor(m/60),r=m%60;return h?h+"h"+(r?String(r).padStart(2,"0"):""):r+"min"}
 function ad(ds,n){var d=new Date(ds+"T12:00");d.setDate(d.getDate()+n);return iso(d)}
 function fd(ds){return new Date(ds+"T12:00").toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}
 function brl(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function col(t){t=t.toLowerCase();return /python|estud|inglês|curso|ler/.test(t)?"#A58BE0":/trein|acad|corr|saúde/.test(t)?"#38A987":/atlas|projeto|propost/.test(t)?"#D9A441":/trabalh/.test(t)?"#5E8ED6":"#E08A7A"}
+function routineCol(c){return({work:"#5E8ED6",study:"#A58BE0",project:"#D9A441",health:"#38A987",personal:"#E08A7A",rest:"#8290A3"})[c]||"#5E8ED6"}
+function routineDayNames(days){var labels=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];return days.slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7)}).map(function(d){return labels[d]}).join(", ")}
 function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes()}
 function T(id){return S.tasks.filter(function(t){return t.id==id})[0]}
 
 function plan(ds){
  var wk=tm(S.wake),sl=tm(S.sleep),st=wk;if(ds===TD)st=Math.max(wk,Math.ceil(nowMin()/5)*5);
  var dow=new Date(ds+"T12:00").getDay(),fx=[],blocks=[],un=[];
- S.fixed.forEach(function(f){if(f.days.indexOf(dow)>=0){var a=tm(f.a),b=tm(f.b);fx.push([a,b]);blocks.push({t:f.t,a:a,b:b,fixed:1,c:"#5E8ED6"})}});
+ (S.routines||[]).forEach(function(f){var starts=!f.startDate||ds>=f.startDate,ends=!f.endDate||ds<=f.endDate;if(starts&&ends&&(f.days||[]).indexOf(dow)>=0){var a=tm(f.a),b=tm(f.b);if(a===null||b===null||b<=a)return;fx.push([a,b]);blocks.push({t:f.t,a:a,b:b,fixed:1,c:routineCol(f.category),routineId:f.id})}});
  var gaps=[[st,sl]];
  fx.forEach(function(f){var n=[];gaps.forEach(function(g){if(f[1]<=g[0]||f[0]>=g[1])n.push(g);else{if(f[0]>g[0])n.push([g[0],f[0]]);if(f[1]<g[1])n.push([f[1],g[1]])}});gaps=n});
  var lim=sl-(+S.wind||0);
@@ -254,10 +279,14 @@ function rEnc(){
 }
 
 /* Perfil */
-function rPerfil(){$("pw").value=S.wake;$("ps").value=S.sleep;$("pwd").value=S.wind;$("ppm").value=S.pomo;$("fn").value=S.fixed[0].t;$("fa").value=S.fixed[0].a;$("fb").value=S.fixed[0].b;$("gt").value=S.goal.target;$("gs").value=S.goal.start;$("inst").style.display=ip?"inline-block":"none"}
+function rPerfil(){$("pw").value=S.wake;$("ps").value=S.sleep;$("pwd").value=S.wind;$("ppm").value=S.pomo;$("gt").value=S.goal.target;$("gs").value=S.goal.start;$("rstart").value=$("rstart").value||TD;$("routines").innerHTML=(S.routines||[]).map(function(r){return '<div class="tr"><span class="ti"><b>'+esc(r.t)+'</b> <span class="mut">'+fm(tm(r.a))+'–'+fm(tm(r.b))+' · '+routineDayNames(r.days||[])+'</span></span><span class="mut">'+esc(({work:"Trabalho",study:"Estudos",project:"Projetos",health:"Saúde",personal:"Pessoal",rest:"Descanso"})[r.category]||"Rotina")+'</span><button class="btn gh sm" data-rm="'+r.id+'" aria-label="Remover rotina">Remover</button></div>'}).join("")||'<p class="mut">Nenhuma rotina recorrente cadastrada.</p>';syncRoutineRepeat();$("inst").style.display=ip?"inline-block":"none"}
 function bind(id,fn){$(id).onchange=function(){if(this.value===""&&id!="fn")return;fn(this.value);save();R()}}
 bind("pw",function(v){S.wake=v});bind("ps",function(v){S.sleep=v});bind("pwd",function(v){S.wind=+v});bind("ppm",function(v){S.pomo=Math.max(5,+v);if(!fo.run)fo.sec=0});
-bind("fn",function(v){S.fixed[0].t=v||"Trabalho"});bind("fa",function(v){S.fixed[0].a=v});bind("fb",function(v){S.fixed[0].b=v});
+function syncRoutineRepeat(){var mode=$("rrep").value,days=mode==="daily"?[0,1,2,3,4,5,6]:mode==="weekdays"?[1,2,3,4,5]:mode==="weekends"?[0,6]:null;document.querySelectorAll('input[name="rday"]').forEach(function(c){if(days)c.checked=days.indexOf(+c.value)>=0;c.disabled=mode!=="custom"})}
+$("rrep").onchange=syncRoutineRepeat;
+$("rtadd").onclick=function(){var title=$("rt").value.trim(),a=$("ra").value,b=$("rb").value,mode=$("rrep").value,days=mode==="daily"?[0,1,2,3,4,5,6]:mode==="weekdays"?[1,2,3,4,5]:mode==="weekends"?[0,6]:Array.from(document.querySelectorAll('input[name="rday"]:checked')).map(function(c){return +c.value});var start=$("rstart").value||TD,end=$("rend").value||null;if(!title){alert("Informe o nome da rotina.");return}if(tm(a)===null||tm(b)===null||tm(b)<=tm(a)){alert("Confira os horários. Use HH:mm no formato de 24 horas e informe o término depois do início.");return}if(!days.length){alert("Selecione pelo menos um dia da semana.");return}if(end&&end<start){alert("A data final não pode ser anterior à data inicial.");return}S.routines.push({id:String(Date.now())+Math.random().toString(16).slice(2),t:title,a:a,b:b,category:$("rcat").value,days:days,startDate:start,endDate:end});$("rt").value="";$("rend").value="";save();R()};
+$("routines").addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(!b)return;S.routines=S.routines.filter(function(r){return String(r.id)!==b.dataset.rm});save();R()});
+
 bind("gt",function(v){S.goal.target=Math.max(1,+v)});bind("gs",function(v){S.goal.start=v});
 $("exp").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));a.download="focus-os-dados.json";a.click()};
 var rc=0;$("rst").onclick=function(){if(rc++===0){$("rst").textContent="Confirmar: apagar tudo";$("rsm").textContent="Clique de novo para apagar todos os dados deste aparelho.";return}
@@ -275,6 +304,10 @@ $("obf").onsubmit=function(e){e.preventDefault();
  save();$("ob").classList.remove("on");go(location.hash.slice(1)||"hoje")};
 function boot(){S=load();if(!S){$("ob").classList.add("on");return}
  S.props=S.props||[];S.entries=S.entries||[];S.focus=S.focus||{};S.reviews=S.reviews||{};S.pomo=S.pomo||25;S.goal=S.goal||{target:100000,start:TD};
+ // Migração compatível: compromissos fixos antigos passam a ser rotinas recorrentes.
+ if(!Array.isArray(S.routines)){S.routines=(S.fixed||[]).map(function(f,i){return{id:"legacy-"+i,t:f.t,a:f.a,b:f.b,category:/trabalh/i.test(f.t)?"work":"personal",days:f.days||[1,2,3,4,5],startDate:null,endDate:null}})}
+ S.routines=S.routines||[];
+ if(!S.routines.length&&Array.isArray(S.fixed)&&S.fixed.length){S.routines=S.fixed.map(function(f,i){return{id:"legacy-"+i,t:f.t,a:f.a,b:f.b,category:/trabalh/i.test(f.t)?"work":"personal",days:f.days||[1,2,3,4,5],startDate:null,endDate:null}})}
  $("ob").classList.remove("on");go(location.hash.slice(1)||"hoje")}
 setInterval(function(){var t=iso(new Date());if(t!==TD){TD=t}if(S&&cur!=="foco"&&cur!=="plan"&&cur!=="encerrar"&&cur!=="north"&&cur!=="perfil")R()},60000);
 function net(){$("off").style.display=navigator.onLine?"none":"block"}
