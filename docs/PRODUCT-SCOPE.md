@@ -16,11 +16,11 @@ Transformar ideias e objetivos em uma rotina organizada, com apoio de planejamen
 
 | Área | Comportamento |
 |---|---|
-| Hoje | Visão diária e tarefas |
-| Planejar | Entrada e organização de atividades |
-| Agenda | Visualização temporal |
+| Hoje | Guia do dia: card Agora (bloco/subtarefa atual, restante, progresso, próximo), tempo livre, lista do dia com rotinas e tarefas |
+| Planejar | Entrada e organização de atividades, subtarefas por tarefa, atalho para nova rotina, mover tarefa que não cabe |
+| Agenda | Visualização temporal escura: rotinas como contêiner com subtarefas indentadas, pausas visíveis, prioridade por cor, estouro sinalizado |
 | Foco | Cronômetro Pomodoro e tarefa atual |
-| North Star | Acompanhamento de objetivo financeiro |
+| North Star | Acompanhamento de objetivo financeiro + simulador de aportes (taxa/aporte editáveis, cenários, data estimada), separado do saldo real |
 | Encerrar | Revisão e pendências do dia |
 | Perfil | Preferências, horários, rotinas recorrentes e dados locais |
 
@@ -34,6 +34,11 @@ Transformar ideias e objetivos em uma rotina organizada, com apoio de planejamen
 - A edição atual altera a série recorrente inteira; edição isolada de uma única ocorrência e exceções por data ainda não estão implementadas.
 - A agenda amplia sua escala visual para mostrar rotinas antes do horário habitual de acordar ou depois do horário habitual de dormir.
 - Tarefas pontuais cadastradas em Planejar continuam associadas a uma data específica; a recorrência aplica-se às rotinas cadastradas no Perfil.
+- Rotinas têm subtarefas-template (`subs`) distribuídas em sequência dentro do bloco, com pausas configuráveis entre elas (padrão 10min; 20min após 90min de foco). A conclusão de subtarefa de rotina é por ocorrência (`subDone[routineId|data|subId]`); editar o template altera a série.
+- Tarefas flexíveis também têm subtarefas; a duração efetiva é o maior valor entre a duração da tarefa e a soma das subtarefas com pausas.
+- Pausas entre tarefas flexíveis são blocos próprios na agenda e não contam como tempo livre; não há mais buffer invisível.
+- Prioridade (Alta/Média/Baixa) tem cor própria em selos e na faixa dos blocos, separada da cor da categoria.
+- Subtarefas que estouram o fim do bloco da rotina são sinalizadas (contorno e aviso), nunca truncadas em silêncio.
 
 ## Limitações atuais
 

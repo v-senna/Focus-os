@@ -11,12 +11,21 @@ Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, i
 ## Horários e rotinas recorrentes
 
 - Os horários da agenda são exibidos em formato de 24 horas (`HH:mm`). Exemplo: `06:10` é manhã e `18:10` é fim de tarde.
-- Para cadastrar uma rotina, abra **Perfil → Rotinas recorrentes**.
-- Escolha atividade, categoria, horário de início e término, repetição e dias da semana.
+- Para cadastrar uma rotina, use **Planejar → + Nova rotina recorrente** ou **Perfil → Rotinas recorrentes**.
+- Escolha atividade, categoria, prioridade, horário de início e término, repetição e dias da semana.
 - A repetição pode ser diária, dias úteis, fins de semana ou personalizada.
 - A data inicial começa no dia selecionado; a data final é opcional.
 - Você pode editar ou remover uma rotina já cadastrada.
 - A agenda aplica a rotina ao navegar para qualquer data correspondente.
+
+## Subtarefas, pausas e prioridade
+
+- Dentro de uma rotina (ex.: Trabalho), cadastre **subtarefas** com duração e prioridade: elas são distribuídas em sequência dentro do bloco, com pausas visíveis entre elas. Concluir uma subtarefa vale só para aquele dia.
+- Tarefas de Planejar também têm subtarefas (botão "Subtarefas" em cada tarefa).
+- Pausas: padrão 10min entre itens e 20min após 90min de foco acumulado; ajuste em **Perfil → Pausas entre tarefas**.
+- Prioridade tem cor própria: Alta (vermelho-alaranjado), Média (âmbar), Baixa (cinza) — no selo e na faixa esquerda do bloco. O fundo continua sendo a cor da categoria.
+- Se as subtarefas estourarem o fim do bloco, a agenda sinaliza o estouro em vez de esconder.
+- A tela **Hoje** mostra o que está acontecendo agora e o que vem depois.
 
 ## Instalar
 - Android (Chrome): menu ⋮ > Instalar app (ou use o botão "Instalar app" no Perfil).
@@ -25,4 +34,5 @@ Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, i
 
 ## Observações
 - Os dados ficam só no navegador de cada aparelho (sem login nem sincronização).
-- Para atualizar o app, envie os arquivos novos ao GitHub; se algo não mudar, aumente o número de V em sw.js. A versão atual do cache é `focusos-v2`.
+- Para atualizar o app, envie os arquivos novos ao GitHub; se algo não mudar, aumente o número de V em sw.js. A versão atual do cache é `focusos-v3`.
+- O North Star tem um simulador de aportes (taxa e valor editáveis). É simulação educativa com taxas de referência datadas, não recomendação de investimento; o saldo real é só o que você registra.
