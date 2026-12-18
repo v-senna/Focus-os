@@ -9,7 +9,12 @@ FOCUS OS é um protótipo de produtividade pessoal em formato PWA. A versão atu
 Esta publicação é um **protótipo frontend** feito com HTML, CSS e JavaScript nativos.
 
 - Dashboard diário, planejamento, agenda, Focus Mode, North Star, Shutdown e Perfil.
-- Rotinas recorrentes configuráveis por dia da semana, com data inicial e final opcional.
+- Tela **Hoje** como guia do dia: card "Agora" com o bloco/subtarefa em andamento, tempo restante, progresso e próximo item (ou "começa em X").
+- Rotinas recorrentes configuráveis por dia da semana, com data inicial e final opcional; criação também a partir de Planejar.
+- **Subtarefas dentro de blocos**: rotinas têm subtarefas-template (valem para a série; conclusão é por dia) e tarefas têm subtarefas próprias. Na agenda elas aparecem indentadas dentro do bloco; se estourarem o fim do bloco, o excesso é sinalizado, não escondido.
+- **Pausas visíveis** entre subtarefas e tarefas (padrão 10min; 20min após 90min de foco acumulado), configuráveis no Perfil e desenhadas na agenda.
+- **Prioridade por cor** (Alta/Média/Baixa) em selos e na faixa esquerda dos blocos, separada da cor da categoria; tarefa que não cabe no dia tem ação "Mover para amanhã".
+- North Star com **simulador** (taxa e aporte editáveis, cenários e data estimada da meta) separado do saldo real registrado. É simulação educativa, não recomendação de investimento.
 - Horários validados e exibidos no formato de 24 horas (`HH:mm`), distinguindo 06:00 de 18:00.
 - PWA com `manifest.webmanifest`, service worker e ícones.
 - Dados armazenados localmente no navegador (`localStorage`).
