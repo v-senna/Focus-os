@@ -58,3 +58,29 @@ Transformar ideias e objetivos em uma rotina organizada, com apoio de planejamen
 5. Implementar aprovação transacional do planejamento.
 6. Implementar métricas e relatórios com fórmulas documentadas.
 7. Implementar exportações e sincronização multi-dispositivo.
+
+## Quadrantes (planilha de chamados)
+
+Semântica definida pelo usuário, substituindo a planilha em quadrantes:
+
+| Quadrante | Critério |
+|---|---|
+| Q1 · Crítico | Vencido ou vencendo hoje — chamado que passou do dia anterior ou é do dia |
+| Q2 · Atenção | Precisa da atenção dele, um pouco menos — vai vencer; se não é Q1, cai aqui |
+| Q3 · Acompanhar | Não demanda dele — cobrar orçamento, ver como está, depende de terceiros |
+| Q4 · Delegar/melhorar | Não precisa ser feito na hora — delegar, automatizar, melhoria |
+
+- Cada tarefa tem prazo (`due`, padrão = data) e quadrante manual opcional
+  (`quad` 1–4; 0 = automático). Manual vence todas as regras.
+- Automático, nesta ordem: vencido/hoje → Q1 (prazo manda, mesmo para itens
+  de terceiros); título de terceiros (cobrar, orçamento, aguardando, retorno,
+  acompanhar, fornecedor) → Q3; delegar/automatizar/melhorar/processo → Q4;
+  vence em até 3 dias ou prioridade alta/média → Q2; prioridade baixa sem
+  prazo próximo → Q4.
+- Rotinas recorrentes não entram nos quadrantes (rotina não é chamado);
+  tarefas concluídas também saem.
+- Tela Quadrantes (grade 2×2), alerta de Q1 na tela Hoje, prazo e seletor de
+  quadrante em Planejar, interpretador reconhecendo "vence hoje/amanhã" e
+  "vence dd/mm".
+- "Colar da planilha" em Planejar: linhas coladas do Excel (tab ou `;`),
+  título/prazo/quadrante flexíveis, com prévia e confirmação antes de importar.

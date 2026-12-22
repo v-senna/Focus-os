@@ -36,3 +36,10 @@ Arquivos: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, i
 - Os dados ficam só no navegador de cada aparelho (sem login nem sincronização).
 - Para atualizar o app, envie os arquivos novos ao GitHub; se algo não mudar, aumente o número de V em sw.js. A versão atual do cache é `focusos-v3`.
 - O North Star tem um simulador de aportes (taxa e valor editáveis). É simulação educativa com taxas de referência datadas, não recomendação de investimento; o saldo real é só o que você registra.
+
+## Quadrantes
+
+- Q1 Crítico: vencido ou vencendo hoje. Q2 Atenção: vai vencer / precisa de você. Q3 Acompanhar: depende de terceiros (cobrar orçamento etc.). Q4 Delegar/melhorar: sem urgência.
+- O quadrante é calculado pelo prazo e pelo título; você pode mover qualquer item na mão na tela Quadrantes ou em Planejar.
+- Para migrar da planilha: em Planejar → "Colar da planilha", cole as linhas copiadas do Excel, confira a prévia e confirme.
+- Cache atual do PWA: `focusos-v4`.

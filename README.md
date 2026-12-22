@@ -69,3 +69,5 @@ GitHub Pages serve o protótipo estático. Ele não adiciona backend ou sincroni
 ## Privacidade e segurança
 
 Não inserir senhas, tokens, chaves de API ou informações sensíveis no frontend. Não assumir que dados de `localStorage` tenham backup: limpar os dados do navegador pode apagá-los. Para uso multi-dispositivo, implementar Supabase Auth, PostgreSQL e Row Level Security antes de guardar dados reais.
+
+- Tela Quadrantes no estilo da planilha de chamados: Q1 Crítico (vencido/hoje), Q2 Atenção (vai vencer), Q3 Acompanhar (depende de terceiros) e Q4 Delegar/melhorar, com classificação automática por prazo/título, movimento manual, alerta de Q1 na tela Hoje e importação por colar linhas da planilha (com prévia e confirmação).
